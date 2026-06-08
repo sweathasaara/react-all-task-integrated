@@ -1,0 +1,27 @@
+.card,
+.stat-card,
+.movie-card,
+.task-card {
+  background: rgba(255,255,255,0.05);
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 0 15px rgba(0,229,255,.15);
+
+  transition: .3s;
+}
+
+.card:hover,
+.stat-card:hover,
+.movie-card:hover,
+.task-card:hover {
+  transform: translateY(-6px);
+
+  box-shadow:
+    0 0 30px rgba(0,229,255,.35);
+}

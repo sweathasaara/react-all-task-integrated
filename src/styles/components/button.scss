@@ -1,0 +1,21 @@
+button {
+  background:
+    linear-gradient(
+      135deg,
+      #00e5ff,
+      #7c3aed
+    );
+
+  color: white;
+
+  border-radius: 10px;
+
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 0 20px rgba(0,229,255,.4);
+}
