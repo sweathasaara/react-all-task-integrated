@@ -11,18 +11,22 @@ const Sidebar = ({ collapsed, onToggle, onNavigate }) => {
   const [openMenus, setOpenMenus] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(OPEN_MENUS_KEY)) || {
-        movies: true,
-        tasks: true,
-        subscribers: user?.role === "admin",
-        analytics: user?.role === "admin",
-      };
+  movies: true,
+  language: true,
+  pokemon: true,
+  tasks: true,
+  subscribers: user?.role === "admin",
+  analytics: user?.role === "admin",
+};
     } catch {
       return {
-        movies: true,
-        tasks: true,
-        subscribers: user?.role === "admin",
-        analytics: user?.role === "admin",
-      };
+  movies: true,
+  language: true,
+  pokemon: true,
+  tasks: true,
+  subscribers: user?.role === "admin",
+  analytics: user?.role === "admin",
+};
     }
   });
 
@@ -53,20 +57,103 @@ const Sidebar = ({ collapsed, onToggle, onNavigate }) => {
           </NavLink>
         )}
 
-        <button className="menu-toggle" onClick={() => toggleMenu("movies")} title="Movies">
-          <FiFilm /> <span>Movies</span> <FiChevronDown />
-        </button>
-        {openMenus.movies && (
-          <div className="submenu">
-            <NavLink className={navClass} to="/movies" onClick={onNavigate}>All Movies</NavLink>
-            <NavLink className={navClass} to="/movies/tamil" onClick={onNavigate}>Tamil Movies</NavLink>
-            <NavLink className={navClass} to="/movies/english" onClick={onNavigate}>English Movies</NavLink>
-            <NavLink className={navClass} to="/movies/pokemon" onClick={onNavigate}>Pokemon Collection</NavLink>
-            <NavLink className={navClass} to="/favorites" onClick={onNavigate}>Favorites</NavLink>
-            <NavLink className={navClass} to="/watchlist" onClick={onNavigate}>Watchlist</NavLink>
-            {user?.role === "admin" && <NavLink className={navClass} to="/movies/add" onClick={onNavigate}>Add Movie</NavLink>}
-          </div>
-        )}
+       <button
+  className="menu-toggle"
+  onClick={() => toggleMenu("movies")}
+  title="Movies"
+>
+  <FiFilm />
+  <span>Movies</span>
+  <FiChevronDown />
+</button>
+
+{openMenus.movies && (
+  <div className="submenu">
+
+    <NavLink
+      className={navClass}
+      to="/movies"
+      onClick={onNavigate}
+    >
+      All Movies
+    </NavLink>
+
+    <button
+      className="menu-toggle"
+      onClick={() => toggleMenu("language")}
+    >
+      <span>Language</span>
+      <FiChevronDown />
+    </button>
+
+    {openMenus.language && (
+      <div className="submenu">
+        <NavLink
+          className={navClass}
+          to="/movies/tamil"
+          onClick={onNavigate}
+        >
+          Tamil Movies
+        </NavLink>
+
+        <NavLink
+          className={navClass}
+          to="/movies/english"
+          onClick={onNavigate}
+        >
+          English Movies
+        </NavLink>
+      </div>
+    )}
+
+    <button
+      className="menu-toggle"
+      onClick={() => toggleMenu("pokemon")}
+    >
+      <span>Pokemon</span>
+      <FiChevronDown />
+    </button>
+
+    {openMenus.pokemon && (
+      <div className="submenu">
+        <NavLink
+          className={navClass}
+          to="/movies/pokemon"
+          onClick={onNavigate}
+        >
+          Pokemon Collection
+        </NavLink>
+      </div>
+    )}
+
+    <NavLink
+      className={navClass}
+      to="/favorites"
+      onClick={onNavigate}
+    >
+      Favorites
+    </NavLink>
+
+    <NavLink
+      className={navClass}
+      to="/watchlist"
+      onClick={onNavigate}
+    >
+      Watchlist
+    </NavLink>
+
+    {user?.role === "admin" && (
+      <NavLink
+        className={navClass}
+        to="/movies/add"
+        onClick={onNavigate}
+      >
+        Add Movie
+      </NavLink>
+    )}
+
+  </div>
+)}
 
         {user?.role === "admin" && (
           <>
